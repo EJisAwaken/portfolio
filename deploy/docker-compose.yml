@@ -17,12 +17,19 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=tohara_net"
-      - "traefik.http.routers.portfolio.rule=Host(`${DOMAIN}`) || Host(`www.${DOMAIN}`)"
+      # Domaine principal (certificat à part : il ne dépend pas de www)
+      - "traefik.http.routers.portfolio.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.portfolio.entrypoints=websecure"
       - "traefik.http.routers.portfolio.tls.certresolver=le"
-      - "traefik.http.routers.portfolio.middlewares=portfolio-www,portfolio-headers"
+      - "traefik.http.routers.portfolio.middlewares=portfolio-headers"
+      - "traefik.http.routers.portfolio.service=portfolio"
       - "traefik.http.services.portfolio.loadbalancer.server.port=3000"
-      # www.domaine → domaine
+      # www.domaine → domaine (son propre certificat)
+      - "traefik.http.routers.portfolio-www.rule=Host(`www.${DOMAIN}`)"
+      - "traefik.http.routers.portfolio-www.entrypoints=websecure"
+      - "traefik.http.routers.portfolio-www.tls.certresolver=le"
+      - "traefik.http.routers.portfolio-www.middlewares=portfolio-www"
+      - "traefik.http.routers.portfolio-www.service=portfolio"
       - "traefik.http.middlewares.portfolio-www.redirectregex.regex=^https://www\\.(.+)"
       - "traefik.http.middlewares.portfolio-www.redirectregex.replacement=https://$${1}"
       - "traefik.http.middlewares.portfolio-www.redirectregex.permanent=true"
