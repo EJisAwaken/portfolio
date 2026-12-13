@@ -26,6 +26,12 @@ ARG VCS_REF=dev
 LABEL org.opencontainers.image.title="portfolio-esoalahy-josefa" \
       org.opencontainers.image.revision=$VCS_REF
 
+# Correctifs de sécurité Alpine + retrait des outils inutiles à l'exécution
+# (npm, yarn, corepack) : moins de code embarqué, moins de failles possibles.
+RUN apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/corepack
+
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
