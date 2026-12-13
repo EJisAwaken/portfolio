@@ -1,0 +1,27 @@
+# Déployé sur le serveur par le pipeline (copié dans $DEPLOY_PATH).
+# Les variables viennent du fichier .env écrit par le pipeline à côté.
+services:
+  portfolio:
+    image: ${IMAGE}:${TAG}
+    container_name: portfolio
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    networks:
+      - erp-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=erp-network"
+      - "traefik.http.routers.portfolio.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.portfolio.entrypoints=websecure"
+      - "traefik.http.routers.portfolio.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.portfolio.middlewares=security-headers@file"
+      - "traefik.http.services.portfolio.loadbalancer.server.port=3000"
+
+networks:
+  erp-network:
+    external: true
