@@ -12,10 +12,35 @@ export const profil = {
     "Développeur full-stack qui va vers le DevOps : Spring Boot, Next.js, Docker, Traefik, Kubernetes. Des logiciels en production pour de vraies entreprises à Madagascar.",
   email: "[VOTRE EMAIL]",
   liens: [
-    { label: "GitHub", href: "#" },
+    { label: "GitHub", href: "https://github.com/EJisAwaken" },
     { label: "LinkedIn", href: "#" },
     { label: "CV.pdf", href: "#" },
   ],
+};
+
+// Référencement : adresse du site, mots-clés, comptes publics (pour Google).
+export const seo = {
+  url: "https://esoalahyjosefa.pro",
+  titre: "Esoalahy Josefa — Développeur full-stack & DevOps",
+  description:
+    "Esoalahy Josefa, développeur full-stack & DevOps à Madagascar : Spring Boot, Next.js, Docker, Traefik, Kubernetes. ERP, trésorerie et gestion de stock en production pour de vraies entreprises.",
+  motsCles: [
+    "Esoalahy Josefa",
+    "développeur full-stack",
+    "DevOps",
+    "Madagascar",
+    "Spring Boot",
+    "Next.js",
+    "Docker",
+    "Kubernetes",
+    "Traefik",
+    "EJ Logiciel",
+    "ERP",
+  ],
+  // Liens vers tes profils publics : Google les relie à ton nom.
+  profils: ["https://github.com/EJisAwaken"],
+  // Codes de vérification Google Search Console / Bing Webmaster (balise meta), si tu choisis cette méthode.
+  verification: { google: "", bing: "" },
 };
 
 export type Etat = "fait" | "en-cours" | "a-venir";

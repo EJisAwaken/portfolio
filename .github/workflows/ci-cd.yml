@@ -181,6 +181,21 @@ jobs:
           done
           echo "::error::Le site public ne répond pas"; exit 1
 
+      # Prévient Bing, Yandex, Seznam, Naver… qu'une nouvelle version est en ligne.
+      # La clé est le nom du fichier public/<clé>.txt servi par le site.
+      - name: Prévenir les moteurs de recherche (IndexNow)
+        if: vars.DOMAIN != ''
+        continue-on-error: true
+        run: |
+          KEY=$(find public -maxdepth 1 -name '*.txt' -printf '%f\n' | head -1)
+          KEY=${KEY%.txt}
+          SITE="https://${{ vars.DOMAIN }}"
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"${{ vars.DOMAIN }}\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":[\"$SITE/\"]}")
+          echo "IndexNow → HTTP $CODE"
+          case "$CODE" in 200|202) ;; *) echo "::warning::IndexNow a répondu $CODE";; esac
+
       - name: Nettoyer la clé
         if: always()
         run: rm -f ~/.ssh/id_deploy
