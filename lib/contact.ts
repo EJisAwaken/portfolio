@@ -16,6 +16,7 @@ export function valider(brut: unknown): { ok: true; data: Contact } | { ok: fals
   const erreurs: Erreurs = {};
 
   if (data.nom.length < 2) erreurs.nom = "Indiquez votre nom.";
+  else if (/[\r\n<>]/.test(data.nom)) erreurs.nom = "Caractères non autorisés dans le nom.";
   else if (data.nom.length > LIMITES.nom) erreurs.nom = "Nom trop long.";
 
   if (!EMAIL.test(data.email) || data.email.length > LIMITES.email) erreurs.email = "Adresse email invalide.";

@@ -133,17 +133,29 @@ jobs:
           DOMAIN: ${{ vars.DOMAIN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.actor }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          CONTACT_FROM: ${{ secrets.CONTACT_FROM }}
+          CONTACT_TO: ${{ secrets.CONTACT_TO }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # Secrets Telegram : envoyés par l'entrée standard (jamais en ligne de commande),
+          # Secrets du formulaire (SMTP, Telegram) : envoyés par l'entrée standard (jamais en ligne de commande),
           # écrits dans un fichier lisible par le seul utilisateur du serveur.
           # Expansion voulue côté GitHub (là où sont les secrets) ; côté serveur, cat ne fait que copier.
           # shellcheck disable=SC2087
           ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
             "umask 077 && cat > '$DEPLOY_PATH/.secrets.env'" <<SECRETS
-          TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN
-          TELEGRAM_CHAT_ID=$TELEGRAM_CHAT_ID
+          SMTP_HOST='$SMTP_HOST'
+          SMTP_PORT='${SMTP_PORT:-587}'
+          SMTP_USER='$SMTP_USER'
+          SMTP_PASS='$SMTP_PASS'
+          CONTACT_FROM='$CONTACT_FROM'
+          CONTACT_TO='$CONTACT_TO'
+          TELEGRAM_BOT_TOKEN='$TELEGRAM_BOT_TOKEN'
+          TELEGRAM_CHAT_ID='$TELEGRAM_CHAT_ID'
           SECRETS
           ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
             IMAGE="$IMAGE" TAG="$TAG" DOMAIN="$DOMAIN" DEPLOY_PATH="$DEPLOY_PATH" \

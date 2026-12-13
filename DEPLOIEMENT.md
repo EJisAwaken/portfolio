@@ -34,6 +34,11 @@ Chez Namecheap : `A @ → IP du serveur` et `CNAME www → esoalahyjosefa.pro.`
 | Secret | `SSH_KEY` | contenu de `~/.ssh/portfolio_deploy` (clé **privée**) |
 | Secret | `SSH_KNOWN_HOSTS` | sortie de `ssh-keyscan <serveur>` |
 | Secret | `SSH_PORT` | facultatif, 22 par défaut |
+| Secret | `SMTP_HOST` / `SMTP_PORT` | relais SMTP du service d'emails (port 587 par défaut) |
+| Secret | `SMTP_USER` / `SMTP_PASS` | identifiant et clé SMTP du service |
+| Secret | `CONTACT_FROM` | expéditeur, ex. `contact@esoalahyjosefa.pro` (domaine authentifié chez le service) |
+| Secret | `CONTACT_TO` | ta boîte de réception |
+| Secret | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | facultatif : notification Telegram en plus |
 | Variable | `DOMAIN` | `esoalahyjosefa.pro` |
 | Variable | `DEPLOY_PATH` | facultatif, `/opt/portfolio` par défaut |
 

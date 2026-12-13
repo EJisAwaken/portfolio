@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { valider } from "@/lib/contact";
+import { canauxConfigures, envoyerEmail, envoyerTelegram } from "@/lib/envoi";
 
 export const dynamic = "force-dynamic";
 
@@ -26,11 +27,9 @@ function ipDe(req: Request): string {
 }
 
 export async function POST(req: Request) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chat = process.env.TELEGRAM_CHAT_ID;
-  const api = process.env.TELEGRAM_API_BASE || "https://api.telegram.org";
-  if (!token || !chat) {
-    console.error("[contact] TELEGRAM_BOT_TOKEN ou TELEGRAM_CHAT_ID manquant");
+  const canaux = canauxConfigures();
+  if (!canaux.email && !canaux.telegram) {
+    console.error("[contact] aucun canal configuré (SMTP_* / CONTACT_* ou TELEGRAM_*)");
     return NextResponse.json({ erreur: "Le formulaire est momentanément indisponible." }, { status: 503 });
   }
 
@@ -51,20 +50,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ erreur: "Trop de messages envoyés. Réessayez dans une heure." }, { status: 429 });
   }
 
-  const { nom, email, sujet, message } = v.data;
-  // Texte brut (sans parse_mode) : aucun risque d'injection de mise en forme.
-  const texte = `📬 Portfolio · ${sujet}\n\n👤 ${nom}\n✉️ ${email}\n\n${message}`;
-
-  try {
-    const r = await fetch(`${api}/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text: texte, disable_web_page_preview: true }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!r.ok) throw new Error(`Telegram HTTP ${r.status}`);
-  } catch (e) {
-    console.error("[contact] envoi impossible :", e instanceof Error ? e.message : e);
+  // Le message est accepté dès qu'au moins un canal l'a bien transmis.
+  const envois = [
+    ...(canaux.email ? [envoyerEmail(v.data)] : []),
+    ...(canaux.telegram ? [envoyerTelegram(v.data)] : []),
+  ];
+  const resultats = await Promise.allSettled(envois);
+  for (const r of resultats) {
+    if (r.status === "rejected") console.error("[contact] canal en échec :", r.reason instanceof Error ? r.reason.message : r.reason);
+  }
+  if (!resultats.some((r) => r.status === "fulfilled")) {
     return NextResponse.json({ erreur: "L'envoi a échoué. Réessayez dans un instant." }, { status: 502 });
   }
 
