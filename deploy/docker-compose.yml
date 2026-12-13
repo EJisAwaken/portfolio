@@ -1,5 +1,6 @@
-# Déployé sur le serveur par le pipeline (copié dans $DEPLOY_PATH).
+# Déployé sur le serveur France (OVH Gravelines) par le pipeline, dans $DEPLOY_PATH.
 # Les variables viennent du fichier .env écrit par le pipeline à côté.
+# Traefik du serveur : réseau tohara_net, résolveur Let's Encrypt « le ».
 services:
   portfolio:
     image: ${IMAGE}:${TAG}
@@ -12,16 +13,25 @@ services:
       - no-new-privileges:true
     mem_limit: 256m
     networks:
-      - erp-network
+      - tohara_net
     labels:
       - "traefik.enable=true"
-      - "traefik.docker.network=erp-network"
-      - "traefik.http.routers.portfolio.rule=Host(`${DOMAIN}`)"
+      - "traefik.docker.network=tohara_net"
+      - "traefik.http.routers.portfolio.rule=Host(`${DOMAIN}`) || Host(`www.${DOMAIN}`)"
       - "traefik.http.routers.portfolio.entrypoints=websecure"
-      - "traefik.http.routers.portfolio.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.portfolio.middlewares=security-headers@file"
+      - "traefik.http.routers.portfolio.tls.certresolver=le"
+      - "traefik.http.routers.portfolio.middlewares=portfolio-www,portfolio-headers"
       - "traefik.http.services.portfolio.loadbalancer.server.port=3000"
+      # www.domaine → domaine
+      - "traefik.http.middlewares.portfolio-www.redirectregex.regex=^https://www\\.(.+)"
+      - "traefik.http.middlewares.portfolio-www.redirectregex.replacement=https://$${1}"
+      - "traefik.http.middlewares.portfolio-www.redirectregex.permanent=true"
+      # En-têtes de sécurité
+      - "traefik.http.middlewares.portfolio-headers.headers.stsSeconds=31536000"
+      - "traefik.http.middlewares.portfolio-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.portfolio-headers.headers.frameDeny=true"
+      - "traefik.http.middlewares.portfolio-headers.headers.referrerPolicy=strict-origin-when-cross-origin"
 
 networks:
-  erp-network:
+  tohara_net:
     external: true

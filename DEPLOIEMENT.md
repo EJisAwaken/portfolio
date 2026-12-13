@@ -19,11 +19,11 @@ ssh-copy-id -i ~/.ssh/portfolio_deploy.pub <utilisateur>@<serveur>
 sudo mkdir -p /opt/portfolio && sudo chown <utilisateur> /opt/portfolio
 ```
 
-Le réseau `erp-network` et Traefik (`letsencrypt`, `security-headers@file`) existent déjà.
+Serveur France (OVH Gravelines) : le réseau `tohara_net` et Traefik (résolveur `le`, port 443 servi via xray → Traefik) existent déjà.
 
 ### 2. DNS
 
-Un enregistrement `A` du domaine choisi vers l'IP du serveur.
+Chez Namecheap : `A @ → IP du serveur` et `CNAME www → esoalahyjosefa.pro.`
 
 ### 3. Dans GitHub → Settings → Secrets and variables → Actions
 
@@ -34,7 +34,7 @@ Un enregistrement `A` du domaine choisi vers l'IP du serveur.
 | Secret | `SSH_KEY` | contenu de `~/.ssh/portfolio_deploy` (clé **privée**) |
 | Secret | `SSH_KNOWN_HOSTS` | sortie de `ssh-keyscan <serveur>` |
 | Secret | `SSH_PORT` | facultatif, 22 par défaut |
-| Variable | `DOMAIN` | ex. `josefa.exemple.com` |
+| Variable | `DOMAIN` | `esoalahyjosefa.pro` |
 | Variable | `DEPLOY_PATH` | facultatif, `/opt/portfolio` par défaut |
 
 Crée aussi l'environnement **production** (Settings → Environments) : tu peux y exiger ton approbation avant chaque mise en ligne.
