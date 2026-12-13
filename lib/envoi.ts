@@ -1,45 +1,45 @@
-import { createTransport, type Transporter } from "nodemailer";
+import { randomUUID } from "node:crypto";
 import type { Contact } from "@/lib/contact";
 
-// Canaux de notification : email (SMTP, principal) et Telegram (facultatif).
+// Canaux de notification : email via l'API Sendeo (principal) et Telegram (facultatif).
 // Chacun ne s'active que si sa configuration est présente.
+
+const EXPEDITEUR = "Esoalahy Josefa <mail@esoalahyjosefa.pro>";
 
 export function canauxConfigures() {
   const e = process.env;
   return {
-    email: !!(e.SMTP_HOST && e.SMTP_USER && e.SMTP_PASS && e.CONTACT_FROM && e.CONTACT_TO),
+    email: !!(e.SENDEO_API_KEY && e.CONTACT_TO),
     telegram: !!(e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_CHAT_ID),
   };
 }
 
-let transport: Transporter | null = null;
-
-function smtp() {
-  if (!transport) {
-    const port = Number(process.env.SMTP_PORT || 587);
-    transport = createTransport({
-      host: process.env.SMTP_HOST,
-      port,
-      secure: port === 465,
-      requireTLS: port === 587, // chiffrement obligatoire sur le port standard des relais
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-      connectionTimeout: 8000,
-      greetingTimeout: 8000,
-      socketTimeout: 10000,
-    });
-  }
-  return transport;
-}
-
+// https://api.sendeo.io/v1/docs — POST /v1/send, réponse 202 = message mis en file d'envoi.
 export async function envoyerEmail({ nom, email, sujet, message }: Contact) {
-  await smtp().sendMail({
-    from: { name: "Portfolio · esoalahyjosefa.pro", address: process.env.CONTACT_FROM! },
-    to: process.env.CONTACT_TO,
-    // « Répondre » écrit directement au visiteur
-    replyTo: { name: nom, address: email },
-    subject: `[Portfolio] ${sujet} — ${nom}`,
-    text: `${sujet}\n\nDe : ${nom} <${email}>\n\n${message}\n\n—\nEnvoyé depuis le formulaire de https://esoalahyjosefa.pro`,
+  const api = process.env.SENDEO_API_BASE || "https://api.sendeo.io";
+  const r = await fetch(`${api}/v1/send`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.SENDEO_API_KEY}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": randomUUID(),
+    },
+    body: JSON.stringify({
+      from: process.env.CONTACT_FROM || EXPEDITEUR,
+      to: [process.env.CONTACT_TO],
+      // « Répondre » écrit directement au visiteur
+      reply_to: email,
+      subject: `[Portfolio] ${sujet} — ${nom}`,
+      text: `${sujet}\n\nDe : ${nom} <${email}>\n\n${message}\n\n—\nEnvoyé depuis le formulaire de https://esoalahyjosefa.pro`,
+      tags: ["portfolio-contact"],
+      tracking: false,
+    }),
+    signal: AbortSignal.timeout(10000),
   });
+  if (r.status !== 202) {
+    const detail = await r.text().catch(() => "");
+    throw new Error(`Sendeo HTTP ${r.status} ${detail.slice(0, 300)}`);
+  }
 }
 
 export async function envoyerTelegram({ nom, email, sujet, message }: Contact) {

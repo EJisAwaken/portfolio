@@ -29,7 +29,7 @@ function ipDe(req: Request): string {
 export async function POST(req: Request) {
   const canaux = canauxConfigures();
   if (!canaux.email && !canaux.telegram) {
-    console.error("[contact] aucun canal configuré (SMTP_* / CONTACT_* ou TELEGRAM_*)");
+    console.error("[contact] aucun canal configuré (SENDEO_API_KEY + CONTACT_TO, ou TELEGRAM_*)");
     return NextResponse.json({ erreur: "Le formulaire est momentanément indisponible." }, { status: 503 });
   }
 
