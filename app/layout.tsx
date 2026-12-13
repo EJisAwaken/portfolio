@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { profil } from "@/lib/data";
 
-const sans = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "600", "800"], variable: "--f-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--f-mono" });
+// Polices embarquées dans le projet : le build ne dépend pas de Google Fonts.
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2",
+  weight: "200 800",
+  variable: "--f-sans",
+  display: "swap",
+});
+const mono = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2", weight: "600" },
+  ],
+  variable: "--f-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: `${profil.nom} — ${profil.role}`,
