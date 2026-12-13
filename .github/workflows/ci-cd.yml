@@ -133,7 +133,18 @@ jobs:
           DOMAIN: ${{ vars.DOMAIN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.actor }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          # Secrets Telegram : envoyés par l'entrée standard (jamais en ligne de commande),
+          # écrits dans un fichier lisible par le seul utilisateur du serveur.
+          # Expansion voulue côté GitHub (là où sont les secrets) ; côté serveur, cat ne fait que copier.
+          # shellcheck disable=SC2087
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "umask 077 && cat > '$DEPLOY_PATH/.secrets.env'" <<SECRETS
+          TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN
+          TELEGRAM_CHAT_ID=$TELEGRAM_CHAT_ID
+          SECRETS
           ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
             IMAGE="$IMAGE" TAG="$TAG" DOMAIN="$DOMAIN" DEPLOY_PATH="$DEPLOY_PATH" \
             GH_TOKEN="$GH_TOKEN" GH_USER="$GH_USER" bash -s <<'REMOTE'
@@ -144,7 +155,9 @@ jobs:
           PREVIOUS=$(grep -s '^TAG=' .env | cut -d= -f2 || true)
 
           echo "$GH_TOKEN" | sudo docker login ghcr.io -u "$GH_USER" --password-stdin >/dev/null
+          umask 077
           printf 'IMAGE=%s\nTAG=%s\nDOMAIN=%s\n' "$IMAGE" "$TAG" "$DOMAIN" > .env
+          cat .secrets.env >> .env
           sudo docker compose pull -q
           sudo docker logout ghcr.io >/dev/null
 

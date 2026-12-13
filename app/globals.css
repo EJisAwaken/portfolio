@@ -241,6 +241,40 @@ h1 b, .tagline b { color: var(--green); }
   box-shadow: 0 0 60px rgba(74,222,128,.4); transition: transform .2s, box-shadow .2s;
 }
 .cta:hover { color: var(--bg); transform: translateY(-3px); box-shadow: 0 0 90px rgba(74,222,128,.6); }
+.contact-lead { margin: 28px auto 0; max-width: 620px; text-wrap: balance; color: var(--muted); font-size: 18px; }
+
+/* Formulaire : style terminal, accent vert seul, rouge réservé aux erreurs */
+.form { max-width: 760px; margin: 56px auto 0; text-align: left; display: flex; flex-direction: column; gap: 22px; }
+.form .cta { align-self: center; margin-top: 18px; border: 0; cursor: pointer; font-family: inherit; }
+.form .cta:disabled { opacity: .6; cursor: wait; transform: none; }
+.form-subjects { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.chip {
+  position: relative; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line-2);
+  font-family: var(--f-mono), monospace; font-size: 13px; color: var(--muted); cursor: pointer; transition: border-color .2s, color .2s;
+}
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:hover { color: var(--text); }
+.chip.is-on { border-color: var(--green); color: var(--green); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-family: var(--f-mono), monospace; font-size: 13px; color: var(--muted); }
+.field label b { color: var(--green); }
+.field input, .field textarea {
+  width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel);
+  color: var(--text); font: inherit; font-size: 16px; resize: vertical; transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
+.field.has-error input, .field.has-error textarea { border-color: #f87171; }
+.field-error, .form-error { font-family: var(--f-mono), monospace; font-size: 13px; color: #f87171; }
+.form-error { margin: 0; text-align: center; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-done { margin: 56px auto 0; max-width: 560px; }
+.form-done-big { margin: 0; font-family: var(--f-mono), monospace; font-size: clamp(40px, 5vw, 64px); color: var(--text); }
+.form-done-big b { color: var(--green); }
+.form-done p:not(.form-done-big) { color: var(--muted); }
+.form-again { margin-top: 12px; background: none; border: 0; color: var(--green); font-family: var(--f-mono), monospace; font-size: 14px; cursor: pointer; }
+
 .footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 110px; font-size: 13px; color: var(--dim); }
 .footer a { color: var(--muted); }
 
@@ -284,4 +318,5 @@ h1 b, .tagline b { color: var(--green); }
   .term-row i { display: none; }
   .contact { padding-top: 100px; }
   .cta { font-size: 18px; padding: 18px 28px; }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
 }

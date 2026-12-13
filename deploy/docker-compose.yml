@@ -12,6 +12,9 @@ services:
     security_opt:
       - no-new-privileges:true
     mem_limit: 256m
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     networks:
       - tohara_net
     labels:

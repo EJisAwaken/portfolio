@@ -1,3 +1,4 @@
+import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import Spine from "@/components/Spine";
 import Typing from "@/components/Typing";
@@ -295,11 +296,9 @@ export default function Page() {
             <br />
             ensemble ?
           </h2>
-          <a href={`mailto:${profil.email}`} className="cta">
-            Approuver le déploiement →
-          </a>
+          <p className="contact-lead">Un poste, une mission, un logiciel à mettre en production : écrivez-moi.</p>
+          <ContactForm />
           <footer className="footer">
-            <span>{profil.email}</span>
             {profil.liens.map((l) => (
               <a key={l.label} href={l.href}>
                 {l.label}

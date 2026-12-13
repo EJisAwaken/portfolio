@@ -10,7 +10,6 @@ export const profil = {
   accrocheFin: "J'automatise.",
   description:
     "Développeur full-stack qui va vers le DevOps : Spring Boot, Next.js, Docker, Traefik, Kubernetes. Des logiciels en production pour de vraies entreprises à Madagascar.",
-  email: "[VOTRE EMAIL]",
   liens: [
     { label: "GitHub", href: "https://github.com/EJisAwaken" },
     { label: "LinkedIn", href: "#" },
