@@ -9,7 +9,9 @@ name: CI/CD
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md"]   # la documentation seule ne redéploie pas
   pull_request:
+    paths-ignore: ["**.md"]
   workflow_dispatch:
 
 concurrency:
