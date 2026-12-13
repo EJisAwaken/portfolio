@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import LiveStatus from "@/components/LiveStatus";
 import Reveal from "@/components/Reveal";
 import Spine from "@/components/Spine";
 import Typing from "@/components/Typing";
@@ -146,21 +147,7 @@ export default function Page() {
                 <span />
                 <span />
               </div>
-              <div className="term-body">
-                <span className="term-cmd">
-                  <b>$</b> docker compose ps
-                </span>
-                {deploy.conteneurs.map((c) => (
-                  <span key={c.nom} className="term-row">
-                    <span>{c.nom}</span>
-                    <i>{c.image}</i>
-                    <b>● up</b>
-                  </span>
-                ))}
-                <span className="term-cmd">
-                  <b>$</b> <span className="cur">▍</span>
-                </span>
-              </div>
+              <LiveStatus />
             </div>
             <Noeud etat="fait" />
             <div className="stage-text">
@@ -224,6 +211,11 @@ export default function Page() {
                   <h3>{p.titre}</h3>
                   <p className="feature-problem">{p.probleme}</p>
                   <p className="feature-stack">{p.stack}</p>
+                  {p.lien && (
+                    <a className="live-link" href={p.lien} target="_blank" rel="noopener">
+                      <span className="live-dot" /> voir en ligne · {p.lien.replace("https://", "")} ↗
+                    </a>
+                  )}
                 </div>
                 <div className="feature-log">
                   <span className="feature-cmd">$ git log --author=josefa</span>
@@ -247,6 +239,11 @@ export default function Page() {
                 <h3>{p.titre}</h3>
                 <p>{p.texte}</p>
                 <p className="feature-stack">{p.stack}</p>
+                {"lien" in p && p.lien && (
+                  <a className="live-link" href={p.lien} target="_blank" rel="noopener">
+                    <span className="live-dot" /> voir en ligne ↗
+                  </a>
+                )}
               </article>
             ))}
           </div>

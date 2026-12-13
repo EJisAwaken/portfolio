@@ -1,19 +1,18 @@
 // Tout le contenu du portfolio est ici.
-// Les textes entre [CROCHETS] sont à remplacer par tes vraies informations.
+// « lien » : adresse publique d'un projet déployé (absent = pas de version en ligne).
 
 export const profil = {
   nom: "Esoalahy Josefa",
   prompt: "josefa@ej-logiciel:~$",
   role: "Full-stack & DevOps",
-  statut: "full-stack & DevOps · disponible",
+  statut: "full-stack & DevOps · ouvert aux missions freelance",
   accroche: "Je code. Je conteneurise. Je déploie.",
   accrocheFin: "J'automatise.",
   description:
     "Développeur full-stack qui va vers le DevOps : Spring Boot, Next.js, Docker, Traefik, Kubernetes. Des logiciels en production pour de vraies entreprises à Madagascar.",
   liens: [
     { label: "GitHub", href: "https://github.com/EJisAwaken" },
-    { label: "LinkedIn", href: "#" },
-    { label: "CV.pdf", href: "#" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/esoalahy-josefa-793354305" },
   ],
 };
 
@@ -37,7 +36,7 @@ export const seo = {
     "ERP",
   ],
   // Liens vers tes profils publics : Google les relie à ton nom.
-  profils: ["https://github.com/EJisAwaken"],
+  profils: ["https://github.com/EJisAwaken", "https://www.linkedin.com/in/esoalahy-josefa-793354305"],
   // Codes de vérification Google Search Console / Bing Webmaster (balise meta), si tu choisis cette méthode.
   verification: { google: "", bing: "" },
 };
@@ -55,22 +54,22 @@ export const etapes: { id: string; court: string; etat: Etat }[] = [
 
 export const parcours = {
   init: {
-    meta: "01 · init · [ANNÉE]",
+    meta: "01 · init · vers 2015",
     titre: ["Tout commence", "par un écran."],
-    texte: "[Ton premier souvenir d'ordinateur, en une phrase.]",
+    texte: "Avant d'écrire une ligne de code, j'ai ouvert une machine pour comprendre comment elle marchait.",
   },
   build: {
-    meta: "02 · build · [ANNÉES]",
+    meta: "02 · build · 2022 → 2027",
     titre: ["Les bases,", "compilées."],
     texte:
-      "Baccalauréat [SÉRIE], puis [DIPLÔME] à [ÉCOLE]. Le reste, appris sous Linux, projet après projet.",
+      "Baccalauréat série C en 2022, puis un Master informatique à l'ENI et GE-IT, en cours jusqu'en 2027. Le reste, appris sous Linux, projet après projet.",
     cartes: {
-      bac: { annee: "[ANNÉE]", titre: "Baccalauréat" },
-      diplome: { annee: "[ANNÉES]", titre: "[Ton diplôme]", ecole: "[École / université]" },
+      bac: { annee: "2022 · série C", titre: "Baccalauréat" },
+      diplome: { annee: "2022 → 2027 · en cours", titre: "Master informatique", ecole: "ENI · GE-IT" },
     },
   },
   test: {
-    meta: "03 · test · [ANNÉES]",
+    meta: "03 · test · 2023 → 2024",
     titre: ["Testé sur", "le terrain."],
     texte:
       "Réparer des PC, réinstaller des systèmes, puis livrer mes premiers programmes à de vrais utilisateurs.",
@@ -82,21 +81,15 @@ export const parcours = {
     ],
   },
   deploy: {
-    meta: "04 · deploy · EJ Logiciel · [ANNÉE] →",
+    meta: "04 · deploy · EJ Logiciel · 2025 →",
     titre: ["En production.", "Pour de vrai."],
     texte:
       "ERP, trésorerie, stock, écoles, hôtellerie. Je les écris, je les conteneurise, je les mets en ligne derrière Traefik.",
-    conteneurs: [
-      { nom: "erp-traefik", image: "traefik:v3" },
-      { nom: "backend", image: "spring-boot" },
-      { nom: "frontend", image: "next.js" },
-      { nom: "db", image: "postgres" },
-    ],
   },
   monitor: {
     meta: "05 · monitor · en cours",
     titre: ["Cap sur", "le DevOps."],
-    texte: "Kubernetes, déjà en place pour Stock Import. [Ce que tu apprends en ce moment.]",
+    texte: "Kubernetes avancé (Helm, GitOps), observabilité avec Prometheus et Grafana, Terraform et Ansible, cloud public. Kubernetes tourne déjà pour Stock Import.",
   },
   next: {
     meta: "06 · next · en attente",
@@ -106,6 +99,7 @@ export const parcours = {
 export const phares = [
   {
     titre: "ERP E-commerce",
+    lien: "https://ejlogiciel.com",
     contexte: "EJ Logiciel · en production",
     probleme:
       "Une PME doit gérer tout son cycle de vente — devis, commandes, livraisons, factures — et vendre en ligne sur le même stock.",
@@ -118,6 +112,7 @@ export const phares = [
   },
   {
     titre: "Etohara-fils",
+    lien: "https://tohara.nysekolinay.me",
     contexte: "Toliara et Ambondromamy, Madagascar",
     probleme:
       "Une entreprise gère plusieurs caisses et un réseau d'agents mobile money : chaque opération doit être rapprochée sans erreur.",
@@ -130,6 +125,7 @@ export const phares = [
   },
   {
     titre: "Stock Import",
+    lien: "https://import.nysekolinay.me",
     contexte: "Gestion de stock · import Chine",
     probleme:
       "Un importateur doit suivre ses dépôts, ses mouvements et ses clients, de l'arrivée du conteneur jusqu'à l'étiquette.",
@@ -145,6 +141,7 @@ export const phares = [
 export const autres = [
   {
     titre: "eduk261",
+    lien: "https://eduk261.com",
     contexte: "éducation · sur site",
     texte: "Gestion d'établissements scolaires, livrée en images Docker installables dans l'école.",
     stack: "docker · build on-premise",

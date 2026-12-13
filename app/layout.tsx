@@ -78,7 +78,7 @@ const jsonLd = {
       itemListElement: phares.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: { "@type": "SoftwareApplication", name: p.titre, description: p.probleme, applicationCategory: "BusinessApplication", author: { "@id": `${seo.url}/#personne` } },
+        item: { "@type": "SoftwareApplication", name: p.titre, url: p.lien, description: p.probleme, applicationCategory: "BusinessApplication", author: { "@id": `${seo.url}/#personne` } },
       })),
     },
   ],
